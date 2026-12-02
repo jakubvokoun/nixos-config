@@ -43,10 +43,15 @@
 
         "workbench.colorTheme" = "Dark+";
 
-        "claudeCode" = {
-          "preferredLocation" = "panel";
-          "claudeProcessWrapper" = "${config.home.profileDirectory}/bin/claude";
-        };
+        "claudeCode.preferredLocation" = "panel";
+        # The extension runs `<wrapper> <bundled-claude> workspace-trust --json`.
+        # Drop the bundled path, or the trust check fails and project settings stay unloaded.
+        "claudeCode.claudeProcessWrapper" = "${pkgs.writeShellScript "claude-vscode-wrapper" ''
+          case "$1" in
+            */anthropic.claude-code-*/claude) shift ;;
+          esac
+          exec ${config.home.profileDirectory}/bin/claude "$@"
+        ''}";
 
         "ansible.python.interpreterPath" = "${config.home.profileDirectory}/bin/python3";
       };
@@ -83,6 +88,7 @@
           bierner.markdown-mermaid
           myriad-dreamin.tinymist
           arrterian.nix-env-selector
+          tamasfe.even-better-toml
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           {
