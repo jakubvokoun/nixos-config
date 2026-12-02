@@ -112,9 +112,9 @@
           {
             name = "claude-code";
             publisher = "anthropic";
-            version = "2.1.314";
+            version = "2.1.334";
             arch = "linux-x64";
-            sha256 = "sha256-vZfzIOXqmxrkNuKnicXBITaVBV59S2UbGrf3unrFXUE=";
+            sha256 = "sha256-b75eqE0A7tr21kw1AMk/KOjMR2DfJUN9O/DKCtvLZ+8=";
           }
           {
             name = "mermaid-markdown-syntax-highlighting";

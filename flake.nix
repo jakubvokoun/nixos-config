@@ -15,7 +15,7 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     # Not `follows`-ing nixpkgs: vicinae.cachix.org only has builds against
     # the flake's own pinned nixpkgs.
-    vicinae.url = "github:vicinaehq/vicinae";
+    #vicinae.url = "github:vicinaehq/vicinae";
   };
 
   outputs =

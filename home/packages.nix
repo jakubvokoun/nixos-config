@@ -118,7 +118,7 @@ in
 
     # Remote desktop
     #remmina
-    #rustdesk
+    rustdesk
 
     # Work - cloud & infra
     ansible
@@ -180,11 +180,12 @@ in
     hunspellDicts.cs_CZ
     hunspellDicts.de_DE
     hunspellDicts.en_US
-    libreoffice-still
+    libreoffice-fresh
     marp-cli
     # Electron 43 breaks the renderer `webFrame` IPC (UnhandledPromiseRejectionWarning
     # spam); drop the pin once nixpkgs obsidian runs clean on the default electron.
-    (obsidian.override { electron = electron_42; })
+    #(obsidian.override { electron = electron_42; })
+    obsidian
 
     # Multimedia
     audacity
