@@ -154,6 +154,9 @@ in
     pkgsUnstable.glab
     prettier
 
+    # Work - dev containers
+    devcontainer
+
     # Work - security & supply chain
     checkov
     cosign
