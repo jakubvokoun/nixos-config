@@ -20,6 +20,10 @@
 
         "telemetry.telemetryLevel" = "off";
 
+        # Extensions come from Nix; a self-update rewrites extensions.json and hides them.
+        "extensions.autoUpdate" = false;
+        "extensions.autoCheckUpdates" = false;
+
         "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
         "terminal.integrated.fontSize" = 14;
 
@@ -41,7 +45,10 @@
           "yaml.format.enable" = false;
         };
 
-        "workbench.colorTheme" = "Dark+";
+        "workbench.colorTheme" = "Default Dark Modern";
+
+        # The dark theme draws light text, unreadable on diagrams with light classDef fills.
+        "markdown-mermaid.darkModeTheme" = "neutral";
 
         "claudeCode.preferredLocation" = "panel";
         # The extension runs `<wrapper> <bundled-claude> workspace-trust --json`.
@@ -118,9 +125,9 @@
           {
             name = "claude-code";
             publisher = "anthropic";
-            version = "2.1.334";
+            version = "2.1.349";
             arch = "linux-x64";
-            sha256 = "sha256-b75eqE0A7tr21kw1AMk/KOjMR2DfJUN9O/DKCtvLZ+8=";
+            sha256 = "sha256-g6FurQBByeaCBg7RCQR6FvcQ1dHa1wSgh4rKcG2zSNo=";
           }
           {
             name = "mermaid-markdown-syntax-highlighting";
