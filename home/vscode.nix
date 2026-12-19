@@ -45,7 +45,7 @@
           "yaml.format.enable" = false;
         };
 
-        "workbench.colorTheme" = "Default Dark Modern";
+        "workbench.colorTheme" = "Dark Modern";
 
         # The dark theme draws light text, unreadable on diagrams with light classDef fills.
         "markdown-mermaid.darkModeTheme" = "neutral";
