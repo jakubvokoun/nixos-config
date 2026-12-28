@@ -2,17 +2,17 @@
   description = "NixOS + home-manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
     # Deliberately not `follows`-ing nixpkgs: nixvim pins the revision its
     # plugin set was tested against, and overriding it only produces a warning
     # and untested combinations.
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     # Not `follows`-ing nixpkgs: vicinae.cachix.org only has builds against
     # the flake's own pinned nixpkgs.
     #vicinae.url = "github:vicinaehq/vicinae";

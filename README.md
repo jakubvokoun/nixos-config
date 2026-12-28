@@ -250,9 +250,9 @@ nix-collect-garbage -d
 
 | Input | Purpose |
 |---|---|
-| `nixpkgs` | `nixos-26.05` — the system package set |
+| `nixpkgs` | `nixos-26.11` — the system package set |
 | `nixpkgs-unstable` | a few packages that need to be newer than the release |
-| `home-manager` | `release-26.05`, `follows` nixpkgs |
+| `home-manager` | `release-26.11`, `follows` nixpkgs |
 | `llm-agents` | claude-code, opencode, openspec, codegraph |
 | `nixvim` | the Neovim configuration framework, `follows` nixpkgs |
 

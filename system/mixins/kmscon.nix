@@ -1,22 +1,16 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 {
+  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
   services.kmscon = {
     enable = true;
-    fonts = [
-      {
-        name = "JetBrainsMono Nerd Font";
-        package = pkgs.nerd-fonts.jetbrains-mono;
-      }
-    ];
-    extraConfig = ''
-      font-engine=pango
-      font-size=14
-      font-name=JetBrainsMono Nerd Font
-    '';
+    config = {
+      font-engine = "pango";
+      font-size = 14;
+      font-name = "JetBrainsMono Nerd Font";
+    };
   };
 }

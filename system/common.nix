@@ -136,7 +136,13 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    # checkov (home/packages.nix) depends on python ecdsa: CVE-2024-23342,
+    # a timing side-channel upstream will not fix. Acceptable for a local
+    # scanner CLI. Re-check, and bump the version string, on every update.
+    permittedInsecurePackages = [ "python3.14-ecdsa-0.19.2" ];
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -170,7 +176,10 @@
   # Nix settings
   nix.settings = {
     # Enable flakes and new 'nix' command
-    experimental-features = "nix-command flakes";
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     # Deduplicate and optimize nix store
     auto-optimise-store = true;
     # Allowed users - needed for Home manager

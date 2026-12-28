@@ -18,7 +18,7 @@ in
     nixfmt
 
     # Python
-    (pkgs.python313.withPackages (ppkgs: [
+    (pkgs.python314.withPackages (ppkgs: [
       ppkgs.ipython
       ppkgs.pip-tools
     ]))
@@ -26,7 +26,7 @@ in
     # Go
     air
     delve
-    go_1_25
+    go_1_26
     gocover-cobertura
     gopls
     gotestsum
@@ -137,7 +137,8 @@ in
     k6
     k9s
     kind
-    kubectl
+    # minikube >= 1.39 also ships bin/kubectl (a symlink to itself).
+    (lib.hiPrio kubectl)
     kubectx
     kubernetes-helm
     helm-ls
@@ -183,7 +184,7 @@ in
     hunspellDicts.cs_CZ
     hunspellDicts.de_DE
     hunspellDicts.en_US
-    libreoffice-fresh
+    libreoffice
     marp-cli
     # Electron 43 breaks the renderer `webFrame` IPC (UnhandledPromiseRejectionWarning
     # spam); drop the pin once nixpkgs obsidian runs clean on the default electron.

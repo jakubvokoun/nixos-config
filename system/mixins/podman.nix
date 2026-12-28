@@ -38,7 +38,7 @@
       engine.compose_warning_logs = false;
     };
     # Short names (`nginx`, `postgres:16`) resolve to Docker Hub, as with Docker.
-    registries.search = [ "docker.io" ];
+    registries.settings.registries.search = [ "docker.io" ];
   };
 
   # Same approach as virtualisation.docker.rootless.setSocketVariable. The

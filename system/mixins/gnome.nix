@@ -28,7 +28,7 @@
     gnomeExtensions.quake-terminal # drop-down terminal
 
     # Provides org.gnome.keyring.SystemPrompter
-    gcr
+    gcr_3
   ];
 
   # Required for AppIndicator extension to actually see tray items

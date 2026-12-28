@@ -41,15 +41,15 @@ in
 
   home.packages = with pkgs; [
     # Python tooling
-    python313Packages.black
-    python313Packages.isort
-    python313Packages.junit2html
-    python313Packages.mypy
-    python313Packages.pre-commit-hooks
-    python313Packages.pylint
-    python313Packages.pyupgrade
-    python313Packages.pyvmomi
-    python313Packages.reorder-python-imports
+    python314Packages.black
+    python314Packages.isort
+    python314Packages.junit2html
+    python314Packages.mypy
+    python314Packages.pre-commit-hooks
+    python314Packages.pylint
+    python314Packages.pyupgrade
+    python314Packages.pyvmomi
+    python314Packages.reorder-python-imports
 
     # Virtualization & images
     govc
