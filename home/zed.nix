@@ -74,8 +74,8 @@
       };
       theme = {
         mode = "system";
-        light = "Jetbrains Light";
-        dark = "Jetbrains Dark";
+        light = "JetBrains Light";
+        dark = "JetBrains Dark";
       };
       terminal = {
         font_size = 14;
@@ -97,6 +97,7 @@
         Python = {
           language_servers = [
             "ty"
+            "ruff"
             "!basedpyright"
           ];
         };
@@ -181,7 +182,6 @@
         ];
         Dockerfile = [
           "*.Dockerfile"
-          "Dockerfile.*"
           "Dockerfile*"
         ];
       };
