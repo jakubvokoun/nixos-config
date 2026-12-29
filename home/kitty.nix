@@ -19,7 +19,6 @@
       enable_audio_bell = "no";
       shell = "zsh";
       editor = "nvim";
-      window_padding_width = 5;
       tab_bar_edge = "top";
       tab_bar_style = "powerline";
       tab_powerline_style = "angled";
