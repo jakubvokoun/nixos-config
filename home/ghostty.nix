@@ -24,7 +24,9 @@
       ];
       bold-is-bright = true;
       copy-on-select = "clipboard";
-      alpha-blending = "native";
+      # Not "native": on Ghostty 1.4 (Linux) it washes out every colour,
+      # as if sRGB were encoded twice (#1e1e2e shows as ~#5e5e76).
+      alpha-blending = "linear-corrected";
       theme = "iTerm2 Tango Dark";
       window-theme = "light";
       window-decoration = "server";
