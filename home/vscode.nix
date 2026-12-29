@@ -36,9 +36,9 @@
           "**/site.yml" = "ansible";
         };
 
-        "[templ]" = {
-          "editor.defaultFormatter" = "a-h.templ";
-        };
+        # nixpkgs ms-python.python ships without its bundled Jedi server, and
+        # the Jedi fallback crashes. basedpyright provides the language server.
+        "python.languageServer" = "None";
 
         "[helm-template]" = {
           "yaml.validate" = false;
@@ -60,7 +60,11 @@
           exec ${config.home.profileDirectory}/bin/claude "$@"
         ''}";
 
-        "ansible.python.interpreterPath" = "${config.home.profileDirectory}/bin/python3";
+        # The extension imports `ansible` from this interpreter; the profile's
+        # python3 env does not carry it.
+        "ansible.python.interpreterPath" = "${
+          pkgs.python3.withPackages (ps: [ ps.ansible-core ])
+        }/bin/python3";
       };
       extensions =
         with pkgs.vscode-extensions;
@@ -68,6 +72,8 @@
           # Extensions
           golang.go
           ms-python.python
+          # Python language server; see python.languageServer.
+          detachhead.basedpyright
           ms-python.pylint
           ms-python.black-formatter
           ms-vscode.makefile-tools
@@ -92,7 +98,6 @@
           matthewpi.caddyfile-support
           nefrob.vscode-just-syntax
           fill-labs.dependi
-          bierner.markdown-mermaid
           myriad-dreamin.tinymist
           arrterian.nix-env-selector
           tamasfe.even-better-toml
