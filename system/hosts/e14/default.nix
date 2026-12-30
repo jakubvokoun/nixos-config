@@ -10,6 +10,7 @@
     ../../mixins/tailscale.nix
     ../../mixins/libvirt.nix
     ../../mixins/kmscon.nix
+    ../../mixins/rtl-sdr.nix
     #../../mixins/incus.nix
   ];
 
